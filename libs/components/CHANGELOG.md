@@ -7,15 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [0.2.0-a.10] - 2026-12-08
 
 ### Added
-- **Term Browser**: `language` input shows translated term names when a translation exists, falling back to the canonical name per term; `termName` and `termLanguage` helpers and `JdsTerm.translations` are exported
-- 
-### Removed
+- **Term Browser**: `language` input shows translated term names, falling back to the canonical name; exports `termName`, `termLanguage` and `JdsTerm.translations`
 
-- **Navbar**: `NavbarComponent` (`lib-jds-navbar`) and `JdsMenuItem` are removed. Apps build their own navbar, for example on PrimeNG's `p-menubar`.
-- `@angular/router` is no longer a peer dependency; nothing in the library uses it now.
+### Removed
+- **Breaking**: `NavbarComponent` (`lib-jds-navbar`) and `JdsMenuItem` removed; apps build their own navbar (e.g. on PrimeNG `p-menubar`)
+- `@angular/router` is no longer a peer dependency
 
 ## [0.2.0-a.9] - 2026-11-13
 
