@@ -57,6 +57,19 @@ continuously based on emerging technologies and feedback from users.
 
 *Click badges to view and install packages*
 
+### Angular versions
+
+| Library | Angular 20 (fixes only) | Angular 21 (planned) |
+|:--------|:------------------------|:---------------------|
+| **@jax-data-science/api-clients** | `0.1.x` | `1.x` |
+| **@jax-data-science/components** | `0.2.x` | `1.x` |
+| **@jax-data-science/themes** | `0.2.x` | `1.x` |
+
+To install the Angular 20 version of a library, use its `angular20` tag:
+```bash
+pnpm add @jax-data-science/components@angular20
+```
+
 
 # Development
 
@@ -235,7 +248,15 @@ This creates a release on GitHub with:
 Packages are published to NPM manually through GitHub Actions:
 - Navigate to the **Actions** tab in the GitHub repository
 - Select the **PUBLISH** workflow
-- Click **Run workflow** and choose the **main** branch
+- Click **Run workflow** and choose the branch and npm tag for the release:
+
+| Release | Branch | npm tag |
+|:--------|:-------|:--------|
+| Stable release | `main` | `latest` |
+| Release candidate (e.g. `1.0.0-rc.0`) | `main` | `next` |
+| Angular 20 fix, once `main` is on Angular 21 | `0.x` | `angular20` |
+
+The workflow stops before publishing if the tag does not match the branch.
 
 ## License
 

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.0] - 2026-12-30
+
+First stable release for Angular 20. No code changes since 0.2.0-a.2.
+The 0.x line now receives fixes only; Angular 21 support starts at 1.0.0.
+
+---
+
 ## [0.2.0-a.2] - 2026-08-20
 
 ### Changed
