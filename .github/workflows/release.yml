@@ -1,7 +1,17 @@
 # ./.github/workflows/publish.yml
 name: PUBLISH - NPM
 
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'npm tag: latest or next from main, angular20 from 0.x'
+        required: true
+        type: choice
+        options:
+          - latest
+          - next
+          - angular20
 
 permissions:
   contents: read
@@ -13,6 +23,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # A fix for Angular 20 must never take over `latest`, so each tag is tied to its branch.
+      - name: Check the npm tag matches the branch
+        run: |
+          case "$NPM_TAG" in
+            latest|next) expected=main ;;
+            angular20) expected=0.x ;;
+            *) echo "::error::Unknown npm tag '$NPM_TAG'"; exit 1 ;;
+          esac
+          if [ "$GITHUB_REF" != "refs/heads/$expected" ]; then
+            echo "::error::npm tag '$NPM_TAG' can only be published from '$expected', not '$GITHUB_REF_NAME'"
+            exit 1
+          fi
+        shell: bash
+        env:
+          NPM_TAG: ${{ inputs.tag }}
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
@@ -43,9 +69,10 @@ jobs:
         shell: bash
 
       - name: Publish packages
-        run: pnpm nx release publish --projects=api-clients,components,themes
+        run: pnpm nx release publish --projects=api-clients,components,themes --tag="$NPM_TAG"
         shell: bash
         env:
+          NPM_TAG: ${{ inputs.tag }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}
           NPM_CONFIG_ACCESS: public
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
