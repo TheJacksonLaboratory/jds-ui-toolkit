@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking**: requires Angular 21 and PrimeNG 21
 - **Breaking**: component inputs are signal inputs. Template bindings are unchanged; code that reads an input must call it, e.g. `errorMessage()`
 - **Breaking**: **Autocomplete** supports two-way binding on `value` only. Bind the other inputs one way
+- **Breaking**: **Facet Search** no longer modifies the `categories` it is given. `selected` and `isOpen` set the initial state only; read the current selection from `FacetSearchFacade.getAppliedSearches$()`
+
+### Removed
+- **Breaking**: **Facet Search**: `trackOptionById`, `trackByChipId` and `getOptionsForCategory`
 
 ---
 
