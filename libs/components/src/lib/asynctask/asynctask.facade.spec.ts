@@ -1,44 +1,20 @@
 import { TestBed } from '@angular/core/testing';
-import { AsyncTaskFacade } from './asynctask.facade';
 import { AsyncTaskService } from '@jax-data-science/api-clients';
-import { provideHttpClient, withFetch } from '@angular/common/http';
-import { of } from 'rxjs';
-import { AsyncTaskState } from './asynctask.state';
-
-// Create mock for AsyncTaskService
-const mockAsyncTaskService = {
-  setBaseUrl: jest.fn(),
-  getRuns: jest.fn().mockReturnValue(of(null)),
-  getRunEvents: jest.fn().mockReturnValue(of(null)),
-  addTask: jest.fn().mockReturnValue(of(null)),
-  getTasks$: jest.fn().mockReturnValue(of(null)),
-};
-
-const mockAsyncTaskState = {
-  setTasks: jest.fn(),
-  setActiveFilters: jest.fn(),
-  getFilters$: jest.fn().mockReturnValue(of([])),
-  getActiveFilters$: jest.fn().mockReturnValue(of([])),
-  setUpFilters: jest.fn(),
-}
+import { throwError } from 'rxjs';
+import { AsyncTaskFacade } from './asynctask.facade';
 
 describe('AsyncTaskFacade', () => {
-  let facade: AsyncTaskFacade;
+  afterEach(() => jest.useRealTimers());
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      providers: [
-        AsyncTaskFacade,
-        { provide: AsyncTaskService, useValue: mockAsyncTaskService },
-        { provide: AsyncTaskState, useValue: mockAsyncTaskState },
-        provideHttpClient(withFetch()), // Modern approach for HTTP in tests
-      ],
-    });
+  it('reports why the event stream failed once its retries run out', () => {
+    jest.useFakeTimers();
+    const getRunEvents = () => throwError(() => new Error('connection lost'));
+    TestBed.configureTestingModule({ providers: [{ provide: AsyncTaskService, useValue: { getRunEvents } }] });
+    const facade = TestBed.inject(AsyncTaskFacade);
 
-    facade = TestBed.inject(AsyncTaskFacade);
-  });
+    facade.openAsyncTasksEventStreaming('token');
+    jest.advanceTimersByTime(7000);
 
-  it('should create', () => {
-    expect(facade).toBeTruthy();
+    expect(facade.responseError()).toBe('Error in event stream: connection lost');
   });
 });

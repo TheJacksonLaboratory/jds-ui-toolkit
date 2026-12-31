@@ -7,20 +7,20 @@
 
   <div id="asynctask-details-body"
     class="tw-mb-3">
-    @if (bodyTemplate) {
-      <ng-container *ngTemplateOutlet="bodyTemplate; context: { $implicit: task }"></ng-container>
+    @if (bodyTemplate(); as template) {
+      <ng-container *ngTemplateOutlet="template; context: { $implicit: task() }"></ng-container>
     } @else {
-      <span class="tw-font-bold">{{task.name}}: </span><span>{{task.description}}</span>
+      <span class="tw-font-bold">{{task().name}}: </span><span>{{task().description}}</span>
     }
   </div>
 
-  @if (task.id) {
+  @if (task().id) {
     <div id="asynctask-details-footer"
       >
       <p-divider></p-divider>
       <!--    TODO: change this to trace ID and add run time when the api includes those values-->
-      @if (task.id) {
-        <div><span class="tw-font-bold">Trace ID:</span> {{task.id}}</div>
+      @if (task().id) {
+        <div><span class="tw-font-bold">Trace ID:</span> {{task().id}}</div>
       }
     </div>
   }

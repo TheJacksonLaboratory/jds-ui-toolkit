@@ -37,7 +37,6 @@ interface Resolution extends Expansion {
 
 @Component({
   selector: 'lib-jds-term-browser',
-  standalone: true,
   imports: [ProgressSpinner],
   templateUrl: './term-browser.component.html',
   styleUrl: './term-browser.component.css',
