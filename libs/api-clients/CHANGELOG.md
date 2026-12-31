@@ -5,6 +5,17 @@ All notable changes to the @jax-data-science/api-clients library will be documen
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- `provideMvar()` and `provideSnpGrid()` configure the MVAR and SNP grid clients in an application's or route's `providers`
+
+### Changed
+- **Breaking**: requires Angular 21
+
+### Removed
+- **Breaking**: `MvarClientModule` and `SnpGridClientModule`. Replace `MvarClientModule.forRoot(url)` with `provideMvar({ apiUrl: url })`, and `SnpGridClientModule.forRoot(url)` with `provideSnpGrid({ apiUrl: url })`
+
 ## [0.1.0] - 2026-12-30
 
 First stable release for Angular 20. No code changes since 0.1.0-a.4.
