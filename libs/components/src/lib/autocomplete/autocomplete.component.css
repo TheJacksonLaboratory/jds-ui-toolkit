@@ -1,5 +1,5 @@
 /* Fill parent width. Host is inline by default; make it block so the
-   full-width p-autocomplete (styleClass="tw-w-full") actually spans the parent.
+   full-width p-autocomplete (class="tw-w-full") actually spans the parent.
    encapsulation:None → :host is not processed, so target the element selector. */
 lib-jds-autocomplete {
   display: block;

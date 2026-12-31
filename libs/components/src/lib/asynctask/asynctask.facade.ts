@@ -3,11 +3,10 @@ import {
   forkJoin,
   map,
   switchMap,
-  Observable,
   of,
   throwError,
   Subscription,
-  BehaviorSubject, retry, timer, concatMap, EMPTY
+  retry, timer, concatMap, EMPTY
 } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 // states
@@ -25,12 +24,18 @@ export class AsyncTaskFacade {
   private asyncTaskState = inject(AsyncTaskState);
   private asyncTaskService = inject(AsyncTaskService);
 
+  /** The currently available tasks. */
+  readonly tasks = this.asyncTaskState.tasks;
+
+  /** Message of the latest error, or null when there is none. */
+  readonly responseError = this.asyncTaskState.responseError;
+
   /**
    * Fetches async tasks data.
    *
    * The data involves detailed information about task runs including run inputs
    * and statuses (e.g., completed, failed, terminated). The response data is then
-   * transformed into the RunInput type and stored in the AsyncTaskState (RxJS) Subject.
+   * transformed into the RunInput type and stored in the AsyncTaskState.
    */
   fetchAsyncTasks(): void {
     this.asyncTaskService.getRuns()
@@ -121,16 +126,8 @@ export class AsyncTaskFacade {
             return timer(1000 * Math.pow(2, retryCount - 1)); // 1s, 2s, 4s
           }
         }),
-        catchError(error => {
-          return throwError(() => (`Error fetching event stream: ${error.message}`));
-        }),
         concatMap((run: Run) => {
-          const existingTasks: RunInput[] =
-            (this.asyncTaskState.getTasks$() as BehaviorSubject<RunInput[]>).getValue();
-          const existingTask: RunInput | undefined = existingTasks.find(t => t.id === run.id);
-
-          if(existingTask) {
-            this.asyncTaskState.updateTask(run);
+          if(this.asyncTaskState.updateTask(run)) {
             return EMPTY; // No further processing needed
           } else {
             return this.asyncTaskService.getInput(run.input_id).pipe(
@@ -171,10 +168,6 @@ export class AsyncTaskFacade {
     this.asyncTaskState.setTasks(tasks);
   }
 
-  getTasks$(): Observable<RunInput[]> {
-    return this.asyncTaskState.getTasks$();
-  }
-
   addTask(task: RunInput): boolean {
     return this.asyncTaskState.addTask(task);
   }
@@ -183,13 +176,8 @@ export class AsyncTaskFacade {
     return this.asyncTaskState.updateTask(task);
   }
 
-  getResponseError$(): Observable<string | null> {
-    return this.asyncTaskState.getResponseError$();
-  }
-
-
-
   deleteTask(task: RunInput): void {
+    this.asyncTaskState.removeTask(task.id);
     // this.asyncTaskService.deleteTask(task);
     console.log('Delete task:', task);
   }

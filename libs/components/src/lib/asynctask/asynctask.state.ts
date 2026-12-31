@@ -1,12 +1,11 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
 // models
 import { RunInput } from './asynctask.model';
 
 /**
  * State management service for async tasks
- * 
+ *
  * Maintains the current state of async tasks and provides methods
  * to update and retrieve task statuses.
  */
@@ -14,71 +13,72 @@ import { RunInput } from './asynctask.model';
   providedIn: 'root'
 })
 export class AsyncTaskState {
-  private tasks$: BehaviorSubject<RunInput[]> = new BehaviorSubject<RunInput[]>([]);
+  private readonly tasksSignal = signal<RunInput[]>([]);
+  /** The currently available tasks. */
+  readonly tasks = this.tasksSignal.asReadonly();
+
   // TO-DO: [GIK 6/10/2025] this could be replaced with a specified error structure
   // because there could be more than one error (i.e. when multiple tasks have failed)
-  private responseError$: BehaviorSubject<string | null> = new BehaviorSubject<string | null>(null);
+  private readonly responseErrorSignal = signal<string | null>(null);
+  /** Message of the latest error, or null when there is none. */
+  readonly responseError = this.responseErrorSignal.asReadonly();
 
   /**
-   * Loads initial RunInput[] tasks
+   * Replaces all tasks.
    *
-   * @param  RunInput[] array
+   * @param tasks the new tasks
    */
   setTasks(tasks: RunInput[]): void {
-    this.tasks$.next(tasks);
+    this.tasksSignal.set(tasks);
   }
 
   /**
-   * Gets an observable emitting currently available tasks.
-   * 
-   * @returns RunInput[] observable
-   */
-  getTasks$(): Observable<RunInput[]> {
-    return this.tasks$.asObservable();
-  }
-
-  /*
-   * Updates a task.
+   * Updates the task with the same id. Properties missing from `task` keep their current value.
    *
-   * @return boolean - true if the task was updated successfully, false otherwise
+   * @param task the new values
+   * @returns true if the task was updated, false if there is no task with its id
    */
   updateTask(task: RunInput): boolean {
-    const currentTasks: RunInput[] = this.tasks$.getValue();
-    const index = currentTasks.findIndex(t => t.id === task.id);
-
-    if(index === -1) {
+    if(!this.hasTask(task.id)) {
       return false;
-    } else {
-      currentTasks[index] = task;
-
-      this.tasks$.next([...currentTasks]);
     }
+    this.tasksSignal.update(tasks => tasks.map(t => (t.id === task.id ? { ...t, ...task } : t)));
     return true;
   }
 
   /**
-   * Adds new task to the tasks list or updates an existing task's status.
-   * 
-   * This method adds a new task only when the task does not alr
+   * Adds a task to the end of the list.
+   *
+   * @param task the task to add
+   * @returns true if the task was added, false if there already is a task with its id
    */
   addTask(task: RunInput): boolean {
-    const currentTasks = this.tasks$.getValue();
-    const t = currentTasks.find(t => t.id === task.id);
-
-    if(!t) {
-      // add task entry when it does not exist
-      this.tasks$.next([...currentTasks, task]);
-    } else {
+    if(this.hasTask(task.id)) {
       return false;
     }
+    this.tasksSignal.update(tasks => [...tasks, task]);
     return true;
   }
 
-  setResponseError(error: string | null): void {
-    this.responseError$.next(error);
+  /**
+   * Removes the task with the given id, if there is one.
+   *
+   * @param id the task's id
+   */
+  removeTask(id: number): void {
+    this.tasksSignal.update(tasks => tasks.filter(task => task.id !== id));
   }
 
-  getResponseError$(): Observable<string | null> {
-    return this.responseError$.asObservable();
+  /**
+   * Sets the current error.
+   *
+   * @param error the message, or null to clear it
+   */
+  setResponseError(error: string | null): void {
+    this.responseErrorSignal.set(error);
+  }
+
+  private hasTask(id: number): boolean {
+    return this.tasksSignal().some(task => task.id === id);
   }
 }

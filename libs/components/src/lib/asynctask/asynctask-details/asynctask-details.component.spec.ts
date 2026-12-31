@@ -12,12 +12,12 @@ describe('AsyncTaskDetailsComponent', () => {
 
     fixture = TestBed.createComponent(AsyncTaskDetailsComponent);
     component = fixture.componentInstance;
-    component.task = {
+    fixture.componentRef.setInput('task', {
       id: 1,
       name: 'Test Task',
       description: 'This is a test task',
       status: 1,
-    }
+    });
     fixture.detectChanges();
   });
 

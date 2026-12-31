@@ -13,10 +13,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking**: requires Angular 21 and PrimeNG 21
 - **Breaking**: component inputs are signal inputs. Template bindings are unchanged; code that reads an input must call it, e.g. `errorMessage()`
 - **Breaking**: **Autocomplete** supports two-way binding on `value` only. Bind the other inputs one way
+- **Breaking**: **Async Tasks**: `AsyncTaskFacade` exposes the signals `tasks` and `responseError` instead of `getTasks$()` and `getResponseError$()`
 - **Breaking**: **Facet Search** no longer modifies the `categories` it is given. `selected` and `isOpen` set the initial state only; read the current selection from `FacetSearchFacade.getAppliedSearches$()`
+
+- All components work without zone.js
+
+### Fixed
+- **Async Tasks**: the table updates without zone.js
+- **Async Tasks**: the event stream is closed when the component is destroyed
+- **Async Tasks**: a task keeps its name and description when its status changes
+- **Async Tasks**: an event stream error shows its cause instead of `undefined`
+- **Async Tasks**: a deleted task disappears from the table right away
 
 ### Removed
 - **Breaking**: **Facet Search**: `trackOptionById`, `trackByChipId` and `getOptionsForCategory`
+- **Breaking**: **Async Tasks**: the component's `taskTable`, `taskTableContainer`, `subEvents`, `first` and `isDataLoading` members
 
 ---
 

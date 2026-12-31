@@ -17,7 +17,6 @@ export const COMPONENT_PROPERTIES: Record<string, ApiDoc> = {
       {
         "name": "tableConfig",
         "type": "IAsyncTableConfig",
-        "default": "{\n    isExpandable: true,\n    rowsPerPage: 10,\n    rowsPerPageOptions: [5, 10, 25, 50],\n    isPaginated: true,\n    isStriped: false,\n    showActions: true,\n    allowFilters: true,\n  }",
         "required": false,
         "description": "Table behavior: pagination, filtering, row expansion, and the expandable-row details template."
       }
@@ -25,13 +24,13 @@ export const COMPONENT_PROPERTIES: Record<string, ApiDoc> = {
     "outputs": [
       {
         "name": "editEmitter",
-        "type": "EventEmitter",
+        "type": "RunInput",
         "required": false,
         "description": "Emits the selected task when the user chooses to edit it."
       },
       {
         "name": "openEmitter",
-        "type": "EventEmitter",
+        "type": "RunInput",
         "required": false,
         "description": "Emits the selected task when the user chooses to open it."
       }
@@ -41,14 +40,14 @@ export const COMPONENT_PROPERTIES: Record<string, ApiDoc> = {
     "inputs": [
       {
         "name": "bodyTemplate",
-        "type": "TemplateRef<>",
+        "type": "TemplateRef<null>",
         "required": false,
         "description": "Optional template rendered inside the expanded row body; receives the task as its context."
       },
       {
         "name": "task",
         "type": "RunInput",
-        "required": false,
+        "required": true,
         "description": "The task whose details are rendered in the expanded row."
       }
     ],
