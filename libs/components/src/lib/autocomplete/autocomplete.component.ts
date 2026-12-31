@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, computed, model, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input, model, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import type { AutoCompleteCompleteEvent, AutoCompleteSelectEvent } from 'primeng/autocomplete';
@@ -9,11 +9,11 @@ const MAX_TOTAL_ITEMS = 8;
 
 @Component({
   selector: 'lib-jds-autocomplete',
-  standalone: true,
   imports: [AutoCompleteModule, FormsModule],
   templateUrl: './autocomplete.component.html',
   styleUrl: './autocomplete.component.css',
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JdsAutocompleteComponent {
   /** Two-way bound selected item, or `null` when nothing is chosen. */
@@ -24,30 +24,30 @@ export class JdsAutocompleteComponent {
    * list, or a `JdsAutocompleteGroup[]` to render section headers. The panel caps
    * display at 4 items per group and 8 items total.
    */
-  suggestions = model<JdsAutocompleteGroup[] | JdsAutocompleteItem[]>([]);
+  suggestions = input<JdsAutocompleteGroup[] | JdsAutocompleteItem[]>([]);
   /**
    * Total number of matches available on the server. When non-null, a
    * "Show all N results" footer is rendered and the `showAll` output fires when
    * it is clicked.
    */
-  totalCount = model<number | null>(null);
+  totalCount = input<number | null>(null);
 
   /** Placeholder text for the input field. */
-  placeholder = model('');
+  placeholder = input('');
   /** Disables the input when true. */
-  disabled = model(false);
+  disabled = input(false);
   /** Minimum number of characters typed before `completeMethod` fires. */
-  minLength = model(2);
+  minLength = input(2);
   /** Debounce in milliseconds between keystroke and `completeMethod`. */
-  delay = model(250);
+  delay = input(250);
   /** Max height of the suggestions panel before it scrolls (CSS length). */
-  scrollHeight = model('400px');
+  scrollHeight = input('400px');
   /** Target the overlay panel is appended to; defaults to `body`. */
-  appendTo = model<string | HTMLElement>('body');
+  appendTo = input<string | HTMLElement>('body');
   /** Requires the typed value to match a suggestion, clearing it otherwise. */
-  forceSelection = model(false);
+  forceSelection = input(false);
   /** Shows a dropdown trigger button that opens the panel on click. */
-  dropdown = model(false);
+  dropdown = input(false);
 
   /** Emits the current query when the user types past `minLength`; fetch suggestions here. */
   completeMethod = output<{ query: string }>();

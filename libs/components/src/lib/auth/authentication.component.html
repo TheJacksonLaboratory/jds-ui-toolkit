@@ -1,4 +1,4 @@
-@if ((auth.isAuthenticated$ | async) === false) {
+@if (isAuthenticated() === false) {
   <p-button
     id="jds-login-btn"
     label="Login"
@@ -6,8 +6,7 @@
     size="small"
     (click)="login()"
     />
-}
-@if (auth.isAuthenticated$ | async) {
+} @else if (isAuthenticated()) {
   <p-button
     id="jds-logout-btn"
     label="Logout"

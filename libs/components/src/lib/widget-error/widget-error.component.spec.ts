@@ -18,4 +18,11 @@ describe('WidgetErrorComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('shows the error message', () => {
+    fixture.componentRef.setInput('errorMessage', 'Service unavailable');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Service unavailable');
+  });
 });

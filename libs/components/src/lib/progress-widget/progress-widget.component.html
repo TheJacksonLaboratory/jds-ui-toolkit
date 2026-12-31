@@ -14,7 +14,7 @@
 
 <ng-template #spinnerTemplate>
   <p-progress-spinner [style]="sizeObject()"></p-progress-spinner>
-  <div class="tw-flex" [ngClass]="{'tw-flex-row-reverse': iconLeft()}">
+  <div class="tw-flex" [class.tw-flex-row-reverse]="iconLeft()">
     <span>{{ statusMessage() }}</span>
     @if (iconClass().length) {
       <i [class]="iconClass()" class="tw-mx-1"></i>

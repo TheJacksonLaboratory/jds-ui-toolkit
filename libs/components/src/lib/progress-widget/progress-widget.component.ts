@@ -1,13 +1,14 @@
-import { Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { ProgressSpinner } from 'primeng/progressspinner';
 import { BlockUIModule } from 'primeng/blockui';
-import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
   selector: 'lib-jds-progress-widget',
-  imports: [ProgressSpinner, BlockUIModule, NgTemplateOutlet, NgClass],
+  imports: [ProgressSpinner, BlockUIModule, NgTemplateOutlet],
   templateUrl: './progress-widget.component.html',
   styleUrl: './progress-widget.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 /**
  * A progress widget component that displays a loading spinner with an optional status message.

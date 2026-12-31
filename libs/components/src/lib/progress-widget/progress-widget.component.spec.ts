@@ -54,4 +54,14 @@ describe('ProgressWidgetComponent', () => {
     const compiled = fixture.nativeElement;
     expect(compiled.textContent).toContain('Processing...');
   });
+
+  it('puts the icon before the message when iconLeft is set', () => {
+    const row = () => fixture.nativeElement.querySelector('span').parentElement as HTMLElement;
+    expect(row().classList).not.toContain('tw-flex-row-reverse');
+
+    fixture.componentRef.setInput('iconLeft', true);
+    fixture.detectChanges();
+
+    expect(row().classList).toContain('tw-flex-row-reverse');
+  });
 });

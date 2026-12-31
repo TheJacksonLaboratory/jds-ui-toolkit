@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **Breaking**: requires Angular 21 and PrimeNG 21
+- **Breaking**: component inputs are signal inputs. Template bindings are unchanged; code that reads an input must call it, e.g. `errorMessage()`
+- **Breaking**: **Autocomplete** supports two-way binding on `value` only. Bind the other inputs one way
+
+---
+
 ## [0.2.0] - 2026-12-30
 
 First stable release for Angular 20. No code changes since 0.2.0-a.10.
