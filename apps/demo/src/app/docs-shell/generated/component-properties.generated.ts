@@ -74,24 +74,17 @@ export const COMPONENT_PROPERTIES: Record<string, ApiDoc> = {
   "FacetSearchComponent": {
     "inputs": [
       {
-        "name": "config",
-        "type": "IFacetSearchConfig",
-        "default": "{\n    isToggable: false,\n    isVisible: false\n  }",
-        "required": false,
-        "description": "Visibility/toggle behavior configuration for the facet search panel."
-      },
-      {
-        "name": "parentContainer",
-        "type": "ElementRef<HTMLElement> | HTMLElement",
-        "required": false,
-        "description": "Element the facet search drawer is appended/positioned relative to; a &lt;div&gt; is recommended."
-      },
-      {
         "name": "categories",
         "type": "IFacetSearchCategory[]",
         "default": "[]",
         "required": false,
-        "description": "Facet categories and their selectable options rendered in the search panel."
+        "description": "Facet categories and their selectable options rendered in the search panel. Each option&#39;s selected and each category&#39;s isOpen set the initial state; the categories are never modified."
+      },
+      {
+        "name": "config",
+        "type": "IFacetSearchConfig",
+        "required": false,
+        "description": "Visibility/toggle behavior configuration for the facet search panel."
       },
       {
         "name": "errors",
@@ -99,6 +92,12 @@ export const COMPONENT_PROPERTIES: Record<string, ApiDoc> = {
         "default": "[]",
         "required": false,
         "description": "Error messages to display within the facet search panel."
+      },
+      {
+        "name": "parentContainer",
+        "type": "ElementRef<HTMLElement> | HTMLElement",
+        "required": false,
+        "description": "Element the facet search drawer is appended/positioned relative to; a &lt;div&gt; is recommended."
       }
     ],
     "outputs": []

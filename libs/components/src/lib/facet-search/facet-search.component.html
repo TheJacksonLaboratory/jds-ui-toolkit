@@ -11,7 +11,7 @@
       height: '100%',
       width: '350px'
     }"
-  [appendTo]="containingElement"
+  [appendTo]="containingElement()"
   >
   <ng-template #headless>
     <div class="tw-flex tw-flex-col tw-h-full">
@@ -20,7 +20,7 @@
         <span class="tw-inline-flex tw-items-center tw-gap-2">
           <h2 class="tw-text-2xl tw-font-semibold tw-text-black-500">Facet Search</h2>
         </span>
-        @if (config.isToggable) {
+        @if (config().isToggable) {
           <span>
             <p-button type="button" (click)="onCloseFacetSearch()" icon="pi pi-times" rounded="true" outlined="true" styleClass="tw-h-8 tw-w-8 tw-text-black-500"></p-button>
           </span>
@@ -45,12 +45,12 @@
               </span>
             </div>
             <div class="tw-flex tw-flex-wrap tw-gap-2">
-              @for (searchChip of appliedSearchesChips(); track trackByChipId($index, searchChip)) {
+              @for (searchChip of appliedSearchesChips(); track searchChip.id) {
                 <p-chip
                   [label]="searchChip.label"
                   [removable]="true"
                   (onRemove)="onRemoveAppliedSearchChip(searchChip)"
-                  styleClass="applied-search-chip"
+                  class="applied-search-chip"
                 ></p-chip>
               }
             </div>
@@ -60,24 +60,24 @@
 
       <!-- categories section -->
       <div class="tw-overflow-y-auto tw-flex-1 tw-my-2 tw-mx-2">
-        @for (category of categories(); track category; let i = $index) {
+        @for (category of categories(); track category.name; let i = $index) {
           <div class="tw-mb-4 tw-bg-white tw-shadow-sm tw-overflow-hidden">
             <!-- category header section -->
             <div
               class="tw-p-4 tw-flex tw-items-center tw-justify-between tw-cursor-pointer tw-transition-colors tw-hover:bg-gray-50 tw-border-b tw-border-gray-100"
-              [ngClass]="{ 'tw-bg-blue-50 tw-border-blue-200': category.isOpen, 'tw-bg-white': !category.isOpen }"
+              [class]="isOpen(category) ? 'tw-bg-blue-50 tw-border-blue-200' : 'tw-bg-white'"
               (click)="onToggleCategory(category)"
               (keyup.enter)="onToggleCategory(category)"
               (keyup.space)="onToggleCategory(category)"
               [attr.tabindex]="0"
               [attr.role]="'button'"
-              [attr.aria-expanded]="category.isOpen"
+              [attr.aria-expanded]="isOpen(category)"
               [attr.aria-controls]="'category-options-' + i"
               [attr.aria-label]="'Toggle ' + (category.label || category.name) + ' category'"
               >
               <div class="tw-flex tw-items-center tw-gap-3">
-                <i class="pi pi-folder tw-text-gray-500"
-                  [ngClass]="{ 'pi-folder-open tw-text-blue-600': category.isOpen, 'pi-folder tw-text-gray-500': !category.isOpen}"
+                <i class="pi"
+                  [class]="isOpen(category) ? 'pi-folder-open tw-text-blue-600' : 'pi-folder tw-text-gray-500'"
                 ></i>
                 <span class="tw-font-semibold tw-text-lg tw-text-black">
                   {{ category.label || category.name }}
@@ -88,43 +88,33 @@
               </div>
             </div>
             <!-- category options section -->
-            @if (category.isOpen) {
+            @if (isOpen(category)) {
               <div class="tw-py-3 tw-bg-gray-50">
-                @for (option of getOptionsForCategory(category); track trackOptionById($index, option)) {
+                @for (option of category.options; track option.id) {
                   <div
                     class="tw-flex tw-transition-colors tw-hover:bg-white"
-                 [ngClass]="{
-                   'tw-opacity-50 tw-cursor-not-allowed': option.count === 0,
-                   'tw-cursor-pointer': option.count > 0
-                 }"
+                 [class]="option.count === 0 ? 'tw-opacity-50 tw-cursor-not-allowed' : 'tw-cursor-pointer'"
                     >
                     @if (category.showZeroCount || option.count > 0) {
                       <div class="tw-flex tw-p-2 tw-items-center tw-gap-3 tw-flex-1">
                         <p-checkbox
                           [binary]="true"
-                          [ngModel]="option.selected"
+                          [ngModel]="isSelected(category, option)"
                           [inputId]="'checkbox-' + category.name + '-' + option.id"
                           [disabled]="option.count === 0"
-                          (onChange)="onOptionChange(category, option, $event)"
-                          styleClass="custom-checkbox"
+                          (onChange)="onOptionChange(category, option)"
+                          class="custom-checkbox"
                         ></p-checkbox>
                         <label
                           [for]="'checkbox-' + category.name + '-' + option.id"
-                          class="tw-flex-1 tw-cursor-pointer tw-text-gray-700 tw-font-medium"
-                    [ngClass]="{
-                    'tw-text-gray-400 tw-cursor-not-allowed': option.count === 0,
-                    'tw-text-gray-700': option.count > 0
-                  }"
+                          class="tw-flex-1 tw-font-medium"
+                    [class]="option.count === 0 ? 'tw-text-gray-400 tw-cursor-not-allowed' : 'tw-text-gray-700 tw-cursor-pointer'"
                           >
                           {{ option.label }}
                         </label>
                       </div>
                       <span class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-full tw-text-xs tw-font-semibold tw-min-w-6 tw-h-6"
-                      [ngClass]="{
-                        'tw-bg-blue-100 tw-text-blue-800': option.count > 0 && option.selected,
-                        'tw-bg-gray-100 tw-text-gray-600': option.count > 0 && !option.selected,
-                        'tw-bg-gray-50 tw-text-gray-400': option.count === 0
-                      }"
+                      [class]="option.count === 0 ? 'tw-bg-gray-50 tw-text-gray-400' : isSelected(category, option) ? 'tw-bg-blue-100 tw-text-blue-800' : 'tw-bg-gray-100 tw-text-gray-600'"
                         >
                         {{ option.count }}
                       </span>
