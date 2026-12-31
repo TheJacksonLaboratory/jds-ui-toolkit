@@ -77,7 +77,7 @@ pnpm add @jax-data-science/components@angular20
 
 Before you begin, ensure you have the following installed:
 
-🟢 **[Node.js](https://nodejs.org/en/download/)** (v18 or higher) - JavaScript runtime environment
+🟢 **[Node.js](https://nodejs.org/en/download/)** (`^20.19`, `^22.12` or `>=24`) - JavaScript runtime environment
 ```bash
 node --version
 ```
@@ -220,24 +220,24 @@ Because each library has its own version and release cycle, we create separate t
 git add .
 
 # commit the changes
-git commit -m "chore: release themes@vX.Y.Z"
+git commit -m "chore: release themes@X.Y.Z"
 
 # create a git tag for the library
-git tag themes@vX.Y.Z
+git tag themes@X.Y.Z
 
 # push the commit to main branch
 git push origin --set-upstream origin <your-branch-name>
 
 # push the tag to remote
-git push origin tag themes@vX.Y.Z
+git push origin tag themes@X.Y.Z
 ```
-**Note**: Replace `themes@vX.Y.Z` with the actual library name and version (e.g., `themes@v1.2.3`). 
+**Note**: Replace `themes@X.Y.Z` with the actual library name and version (e.g., `themes@1.2.3`). 
 Repeat steps 3-4 for each library being released. 
 
 
 #### 4. Create GitHub Release (using the edited CHANGELOGS)
 ```bash
-gh release create themes@vX.Y.Z --title "themes@vX.Y.Z" --notes-file ./libs/themes/CHANGELOG.md
+gh release create themes@X.Y.Z --title "themes@X.Y.Z" --notes-file ./libs/themes/CHANGELOG.md
 ```
 This creates a release on GitHub with:
 - the library-specific tag

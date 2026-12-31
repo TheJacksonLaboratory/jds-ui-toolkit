@@ -6,6 +6,9 @@ publicHoistPattern:
   - "*primeng*"
   - "*auth0*"
   - "*@microsoft*"
+# components lists api-clients as a peer; link the local copy instead of installing the published one.
+overrides:
+  '@jax-data-science/api-clients': 'workspace:*'
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - '@swc/core'
