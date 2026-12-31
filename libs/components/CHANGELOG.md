@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.0] - 2026-12-30
+
+First stable release for Angular 20. No code changes since 0.2.0-a.10.
+The 0.x line now receives fixes only; Angular 21 support starts at 1.0.0.
+
+### Changed
+- Peer dependency on `@jax-data-science/api-clients` raised to `^0.1.0-a.4`, the first version with term translations
+
+---
+
 ## [0.2.0-a.10] - 2026-12-08
 
 ### Added
